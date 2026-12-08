@@ -1,0 +1,42 @@
+{
+  "medicines": 12,
+  "suppliers": 5,
+  "batches": 22,
+  "receipts": 22,
+  "stock_issues": 24,
+  "movements": 50,
+  "requisitions": 12,
+  "stock_counts": 3,
+  "supplier_reviews": 10,
+  "audits": 100,
+  "available_units": 12192,
+  "on_hand_units": 12204,
+  "open_requisitions": 5,
+  "low_stock_codes": [
+    "ORS",
+    "SAL100",
+    "INS100"
+  ],
+  "expiring_batches": [
+    "PARA500-2026-01",
+    "AMOX500-2026-01",
+    "CEF1G-2026-01"
+  ],
+  "expired_batches": [
+    "INS100-2026-01"
+  ],
+  "balances": {
+    "PARA500": 1945,
+    "AMOX500": 1150,
+    "IBU400": 1100,
+    "MET500": 2304,
+    "AMLO5": 820,
+    "CEF1G": 125,
+    "ORS": 70,
+    "SAL100": 18,
+    "COT480": 1000,
+    "OME20": 660,
+    "INS100": 12,
+    "AMOXSUSP": 3000
+  }
+}

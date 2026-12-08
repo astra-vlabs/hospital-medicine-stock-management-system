@@ -1,0 +1,14 @@
+# Hospital Medicine database settings (SQLite: one database file, no database server).
+# Relative paths are resolved from this config folder. In Windows paths use / or \, not a single \.
+database.file=../data/HospitalMedicine.db
+
+# true = load the FICTIONAL demonstration dataset when the database file is first created.
+# For a real installation set false BEFORE the first launch; the application then asks for the
+# first System Administrator account. Never load demonstration accounts into real hospital data.
+database.demo=false
+
+# The first time the application opens each day it saves a verified copy here and keeps the newest
+# backup.keep automatic copies. Also copy backups to separate storage (USB drive, network share).
+backup.directory=../backups
+backup.daily=true
+backup.keep=14

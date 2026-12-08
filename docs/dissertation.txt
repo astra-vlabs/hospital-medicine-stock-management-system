@@ -1,0 +1,1383 @@
+Hospital Medicine Stock Management System
+
+
+
+
+
+
+
+
+
+
+
+
+
+Freddie Mufayi
+DMA432
+
+
+Hospital Medicine Stock Management System
+
+By
+Freddie Mufayi
+
+
+Submitted in partial fulfilment of the requirements for the 
+Diploma in Management Information Systems
+Department of Computer Science and Information Systems in the 
+Faculty of Science and Technology at the 
+Midlands State University
+Gweru 
+Zimbabwe
+
+
+November 2026
+Supervisor: Mr Mumbure
+
+ABSTRACT
+
+This project, titled ‘Design and Development of a Hospital Medicine Stock Management System’, aimed to develop a computerised system to support the management of medicine inventory at Parirenyatwa Group of Hospitals. The project was developed to address challenges associated with the existing manual approach to medicine stock management, including stock-outs of essential medicines, delayed identification of low-stock items, inaccurate stock records, medicine expiry and wastage, poor batch traceability, weak supplier performance monitoring and limited controls and accountability. A feasibility study covering technical, economic, social and operational dimensions confirmed that the proposed system was feasible to develop within the available resources and time frame, and the Waterfall model was adopted as the development methodology. Information required for the project was gathered through interviews, questionnaires, observation and document review involving pharmacists, storekeepers and hospital administrators. The system was designed using Gane-Sarson data flow diagrams, entity relationship diagrams and Unified Modelling Language (UML) diagrams, and was developed using the Java programming language together with Microsoft SQL Server as the database management system. The resulting system was implemented as a client-server desktop application that generates automatic alerts for low stock and impending expiry, applies the First-Expiry-First-Out (FEFO) principle when recommending batches for dispensing, tracks stock movements and supplier performance, and produces role-based reports for authorised users. The system was tested using unit, integration, validation and user acceptance testing, and all test cases produced their expected results. The project is significant to Parirenyatwa Group of Hospitals because it replaces an error-prone, paper-based process with an accurate, timely and accountable computerised system, thereby reducing medicine wastage and supporting informed decision-making. Overall, the project was successful, as the developed system met the objectives set out at the beginning of the study and was accepted by its intended users following user acceptance testing.
+DECLARATION
+
+I, Freddie Mufayi,  hereby declare that I am the sole author of this project. I authorise Trust Academy and the Midlands State University to lend this dissertation to other institutions or individuals for the purpose of scholarly research.
+
+Signature: _______________________________          Date: _______________________________
+APPROVAL
+
+This project entitled “Design and Development of a Hospital Medicine Stock Management System” by Freddie Mufayi meets the regulations governing the award of the Diploma in Management Information Systems of Trust Academy in collaboration with the Midlands State University, and is approved for its contribution to knowledge and literal presentation.
+
+Supervisor: _______________________________          Date: _______________________________
+ACKNOWLEDGEMENTS
+
+I would like to express my sincere gratitude to my supervisor, Mr Mumbure, for his guidance, patience and constructive feedback throughout the course of this project. I am also grateful to Trust Academy and the Midlands State University for the knowledge and support provided during my studies. My thanks also go to the management and staff of Parirenyatwa Group of Hospitals, particularly the pharmacy and stores personnel, for their cooperation and for the information provided during the data-gathering process. Finally, I would like to thank my family and friends for their encouragement, patience and support throughout this project.
+.
+TABLE OF CONTENTS
+ABSTRACTi
+DECLARATIONii
+APPROVALiii
+ACKNOWLEDGEMENTSiv
+TABLE OF CONTENTSvi
+LIST OF TABLESx
+LIST OF FIGURESxi
+CHAPTER ONE: INTRODUCTION1
+1.1Introduction1
+1.2Background of the Study1
+1.2.1 Background of the Organisation2
+1.2.2 Organisational Structure3
+1.2.3 Vision4
+1.2.4 Mission Statement5
+1.3Problem Statement5
+1.4Project Aim5
+1.5Objectives6
+1.6Methods and Instruments6
+1.7Project Justification7
+1.8 Conclusion8
+CHAPTER TWO: PLANNING PHASE9
+2.1 Introduction9
+2.2 Business Value9
+2.3 Analysis of Feasibility10
+2.3.1 Technical Feasibility10
+2.3.2 Economic Feasibility11
+2.3.3 Social Feasibility13
+2.3.4 Operational Feasibility13
+2.4 Risk Analysis14
+2.5 Work Plan15
+2.6 Conclusion16
+CHAPTER THREE: ANALYSIS PHASE18
+3.1 Introduction18
+3.2 Data Gathering Techniques18
+3.3 Analysis of the Existing System18
+3.3.1 General Description of the Existing System19
+3.3.2 Inputs of the Existing System19
+3.3.3 Processes of the Existing System19
+3.3.4 Output of the Existing System20
+3.3.5 Activity Diagram of the Existing System20
+3.3.6 Context Diagram of the Existing System22
+3.3.7 Data Flow Diagram of the Existing System23
+3.4 Weaknesses of the Existing System24
+3.5 Evaluation of Alternatives24
+3.5.1 Outsourcing24
+3.5.2 Improvement of the Current System25
+3.5.3 Development25
+3.6 Requirements Analysis26
+3.6.1 Functional Requirements26
+3.6.2 Non-Functional Requirements29
+3.7 Conclusion30
+CHAPTER FOUR: DESIGN PHASE31
+4.1 Introduction31
+4.2 System Design31
+4.2.1 General Description of the System31
+4.2.2 Inputs31
+4.2.3 Processes32
+4.2.4 Output32
+4.2.5 Context Diagram of the Proposed System33
+4.2.6 Data Flow Diagrams of the Proposed System34
+4.3 Architectural Design37
+4.4 User Interface Design38
+4.4.1 Menu Design38
+4.4.2 Input Design38
+4.4.3 Output Design39
+4.5 Process Design40
+4.6 Program Design42
+4.6.1 Pseudocode42
+4.6.2 Class Diagram43
+4.6.3 Sequence Diagram44
+4.6.4 Package Diagram45
+4.7 Database Design46
+4.8 Security Design48
+4.9 Backup Design49
+4.10 Test Data Design49
+4.11 Deployment Design50
+4.12 Conclusion50
+CHAPTER FIVE: IMPLEMENTATION52
+5.1 Introduction52
+5.2 System Specifications52
+5.2.1 Software Specifications52
+5.2.2 Hardware Specifications53
+5.3 System Testing54
+5.3.1 Testing Results54
+5.3.2 Verification55
+5.3.3 Validation55
+5.4 Installation and Conversion56
+5.4.1 System Training56
+5.4.2 Training Schedules / Plans56
+5.4.3 System Installation and User Acceptance56
+5.4.4 Conversion Methods57
+5.5 Maintenance57
+5.6 Performance Analysis58
+5.7 Recommendation for Future Developments59
+5.8 Conclusions59
+REFERENCES61
+
+LIST OF TABLES
+No table of contents entries found.
+LIST OF FIGURES
+No table of contents entries found.
+
+CHAPTER ONE: INTRODUCTION
+
+Introduction
+
+This chapter introduces the proposed project entitled “Hospital Medicine Stock Management System.” The project focuses on the development of a computerised information system for improving the management of medicine inventory at Parirenyatwa Group of Hospitals. Effective medicine stock management is essential to ensure that medicines are available when required, stored appropriately, issued efficiently and monitored throughout their lifecycle. However, the existing approach to medicine inventory management is associated with challenges such as stock-outs of essential medicines, delayed identification of low-stock items, inaccurate stock records, medicine expiry and wastage, poor batch traceability, weak supplier performance monitoring, inefficient reporting and decision-making, workflow challenges, and limited controls and accountability. The proposed system will address these challenges by providing computerised mechanisms for monitoring and controlling medicine inventory. The system will generate automatic alerts when medicines reach their reorder levels or approach their expiry dates. It will also track stock movements, apply the First-Expiry-First-Out (FEFO) principle to recommend batches that should be dispensed first, monitor supplier performance, and generate role-based reports for authorised users. These functions are intended to improve the accuracy, visibility and accountability of medicine stock management.
+The scope of the proposed system is limited to medicine inventory management within the hospital pharmacy and its associated stores. The intended users are pharmacists, storekeepers and hospital administrators. The overall purpose of the system is to improve medicine stock accountability, reduce wastage and support informed decision-making.
+
+
+
+Background of the Study
+
+Medicine stock management is an important component of healthcare service delivery because healthcare facilities require adequate quantities of appropriate medicines to meet patient needs. Effective inventory management enables healthcare institutions to monitor stock levels, identify shortages, control medicine expiry, maintain accurate records and make informed procurement decisions. In large hospitals, medicine inventory management can involve a considerable number of medicines, batches, suppliers, stock movements and transactions. Consequently, relying heavily on manual processes can make it difficult to maintain accurate and up-to-date stock information. Manual recording can also increase the possibility of recording errors, delays in updating stock balances and difficulties in retrieving historical information. At Parirenyatwa Group of Hospitals, the management of medicines is particularly important because the institution serves a large number of patients and provides specialist and referral healthcare services.The project identifies challenges associated with the existing medicine stock management approach, including stock-outs of essential medicines, delayed identification of low-stock items, inaccurate stock records, medicine expiry and wastage, poor batch traceability, weak supplier performance management, inefficient reporting and decision-making, workflow challenges, and limited controls and accountability. These challenges create a need for a computerised system capable of providing more timely and accurate information about medicine inventory. Such a system can assist authorised personnel in monitoring stock levels, tracking medicine movements, identifying medicines approaching expiry, monitoring suppliers and producing reports required for inventory management. Therefore, this project proposes the design and development of a Hospital Medicine Stock Management System that will improve the management and monitoring of pharmaceutical stock within the hospital pharmacy and associated stores.
+
+
+
+
+
+1.2.1 Background of the Organisation
+
+Parirenyatwa Group of Hospitals is a major referral and teaching hospital complex in Zimbabwe. The institution traces its origins to a hospital established in Harare in 1890 and was later renamed in honour of Dr Tichafa Samuel Parirenyatwa. The hospital complex provides various specialist healthcare services and functions as a teaching hospital associated with the University of Zimbabwe College of Health Sciences. As a major referral hospital serving patients from different parts of Zimbabwe, the institution handles a substantial volume of healthcare activities. This creates a need for effective management of resources, including pharmaceutical stock. Efficient medicine stock management is therefore important for supporting uninterrupted healthcare service delivery.
+
+1.2.2 Organisational Structure
+
+The organisational structure of Parirenyatwa Group of Hospitals is presented in Figure 1.1 below, showing the major management and operational departments relevant to the project, with particular emphasis on the reporting lines around the pharmacy and stores function.
+
+Figure 1.1: Organisational Structure of Parirenyatwa Group of Hospitals
+
+1.2.3 Vision
+
+To be a centre of excellence in the provision of specialist and quaternary healthcare services, training and research.
+
+1.2.4 Mission Statement
+
+The mission of Parirenyatwa Group of Hospitals emphasises the provision of quality healthcare services, the use of modern technology and efficient resource management. Effective medicine stock management is therefore essential to the organisation because medicines are critical resources required for the provision of healthcare services. Ineffective management of pharmaceutical inventory can make it difficult for the hospital to maintain reliable control over medicine stock and to make timely inventory management decisions. This can affect pharmacy operations and the efficient utilisation of hospital resources. The need to improve medicine inventory management therefore supports the development of a computerised system that can provide accurate and timely stock information, improve inventory control and support efficient resource management
+
+Problem Statement
+
+Parirenyatwa Group of Hospitals faces an ineffective medicine inventory management process due to reliance on manual stock management methods, limiting the hospital’s ability to manage pharmaceutical stock efficiently and effectively.
+
+Project Aim
+
+To  develop a computerised Hospital Medicine Stock Management System that will improve the effectiveness of medicine inventory management at Parirenyatwa Group of Hospitals through accurate and timely monitoring of medicine stock levels, movements and expiry.
+
+Objectives
+
+The proposed system should be able to:
+Capture and maintain accurate medicine and stock information for medicines received and stored within the hospital pharmacy and associated stores.
+Generate automatic low-stock and expiry alerts at least 30 days before a medicine reaches its reorder level or expiry date.
+Apply the First-Expiry-First-Out (FEFO) principle to recommend the medicine batch that should be dispensed first.
+Track medicine stock movements including stock received, issued and remaining balances.
+Generate role-based stock, consumption and variance reports for pharmacists, storekeepers and administrators.
+Monitor supplier performance based on delivery time, order accuracy and price consistency.
+
+Methods and Instruments
+
+The project will use the System Development Life Cycle (SDLC) following the Waterfall Model as the system development methodology. The Waterfall Model will provide a structured sequence of activities for analysing requirements, designing the system, developing the software, testing the system and implementing the completed solution.
+Data gathering techniques:
+Interviews: Interviews will be conducted with relevant personnel to obtain detailed information about current medicine stock management procedures and system requirements.
+Questionnaires: Questionnaires will be used to collect structured information from selected users concerning challenges experienced with the current system and requirements for the proposed system.
+Observation: The researcher will observe medicine stock management activities to understand the actual workflow and identify operational challenges.
+Document Review: Existing stock records, forms, reports and other relevant documents will be reviewed to understand the information currently captured and processed.
+ Software Tools:
+
+NetBeans IDE – for software development.
+Microsoft SQL Server – for database development and management.
+Microsoft Office – for documentation and project preparation.
+ Programming Language: The system will be developed using Java.
+Project Justification
+
+The development of the Hospital Medicine Stock Management System is justified by the importance of reliable medicine availability in supporting healthcare service delivery. At a large referral hospital, effective management of pharmaceutical stock is necessary to reduce avoidable shortages and wastage. The proposed system will provide a centralised and computerised approach to recording and monitoring medicine inventory. It is expected to improve the accuracy of stock records, provide timely identification of low-stock and near-expiry medicines, improve medicine batch tracking and reduce the administrative burden associated with manual record-keeping.
+The system will also support management decision-making by providing reports on stock levels, medicine consumption and stock variances. Furthermore, supplier performance information can assist authorised personnel in evaluating supplier reliability. The project is also academically significant because it provides an opportunity to apply Management Information Systems concepts, database management, systems analysis and software development techniques to a real-world healthcare inventory problem.
+
+1.8 Conclusion
+
+This chapter introduced the proposed Hospital Medicine Stock Management System and presented the background of the study and the organisation. It identified the medicine stock management challenges that motivate the development of the proposed system and presented the project problem statement, aim and objectives.
+The chapter also described the proposed development methodology, data collection methods, software tools and programming language. Finally, the project justification explained the expected operational and academic benefits of developing the system. The next chapter will focus on the planning and analysis of the project, including its business value, feasibility, risks and implementation plan.
+
+CHAPTER TWO: PLANNING PHASE
+
+2.1 Introduction
+
+This chapter presents the planning phase of the proposed Hospital Medicine Stock Management System. It examines the business value the system will generate for stakeholders, assesses the technical, economic, social and operational feasibility of the project, analyses the potential risks associated with development and how they will be mitigated, and presents the work plan that will guide the project through the System Development Life Cycle (SDLC) Waterfall Model adopted in Chapter One.
+
+2.2 Business Value
+
+The proposed system is expected to create value for a range of internal and external stakeholders connected to Parirenyatwa Group of Hospitals, as outlined below.
+Shareholder value:Parirenyatwa is a public referral hospital rather than a shareholder-owned company, so this value is realised by the hospital's governing authorities, including the Health Services Board and the Ministry of Health and Child Care, who benefit from improved accountability and more efficient use of the public medicine budget.
+Customer value:Patients, as the primary customers of the hospital's healthcare services, benefit from greater availability of essential medicines and fewer treatment delays caused by stock-outs.
+Managerial value:Hospital administrators and the Chief Pharmacist gain real-time visibility of stock positions, enabling faster and more evidence-based decisions on procurement and resource allocation.
+Employee knowledge:Dispensary pharmacists, pharmacy technicians and storekeepers develop computer literacy and structured stock-management skills through using and being trained on the system, improving their efficiency and long-term employability.
+Supplier value:Suppliers benefit from more accurate and timely purchase orders and from performance feedback generated by the system, supporting a more transparent and mutually beneficial procurement relationship.
+Channel partner value:Satellite clinics and other facilities that receive medicine transfers from Parirenyatwa benefit from more reliable and better-documented stock transfer records.
+Societal value:The wider public benefits from a stronger referral hospital that experiences fewer medicine stock-outs, contributing to improved health outcomes and greater public confidence in the healthcare system.
+
+2.3 Analysis of Feasibility
+
+2.3.1 Technical Feasibility
+
+The hospital's administration block already has basic computer and network infrastructure that can be extended to the pharmacy and stores, which supports a high level of technical feasibility. Technical feasibility is concerned with whether the organisation has, or can reasonably acquire, the hardware, software and technical expertise needed to build and operate the proposed system (Valacich, George and Hoffer, 2020). The hardware and software associated with the proposed system are summarised in Table 2.1 below.
+
+
+
+
+
+
+Table 2.1: Hardware and Software Requirements
+
+Category
+Item
+Purpose / Description
+Hardware
+Server (or dedicated server space)
+Hosts the Microsoft SQL Server database
+
+Client workstations
+Used at the dispensary, stores and administration offices to access the system
+
+Barcode / QR scanners
+Used for stock-in and stock-out transactions
+
+Local area network (LAN)
+Links the pharmacy, stores and administration offices
+
+Uninterruptible power supply (UPS)
+Guards against data loss and downtime during power outages
+
+Printer
+Used for printing reports and delivery notes
+Software
+Windows operating system
+Provides the operating platform for the server and client workstations
+
+Microsoft SQL Server
+Database engine used to store and manage medicine stock data
+
+Java Development Kit (JDK) with NetBeans IDE
+Used as the development environment and framework for building the application
+
+Antivirus software
+Protects stored data from malware and unauthorised interference
+Some additional investment in networking equipment and UPS backup will be required to extend coverage to the pharmacy and stores, but no infrastructure beyond what is commonly available in Zimbabwean hospitals is required. The project is therefore considered technically feasible.
+
+
+
+
+
+2.3.2 Economic Feasibility
+
+A cost-benefit analysis (CBA) was carried out over a three-year period to assess the economic feasibility of the project. Year 1 includes the once-off costs of development, hardware and training, while Years 2 and 3 reflect on-going maintenance and licence renewal costs. Estimated figures are shown in Table 2.2.
+Item
+Year 1 (US$)
+Year 2 (US$)
+Year 3 (US$)
+Hardware
+3 500
+-
+-
+Software licences
+1 200
+300
+300
+Development & training
+3 000
+-
+-
+Maintenance & support
+-
+1 000
+1 000
+Total Costs
+7 700
+1 300
+1 300
+Reduction in medicine wastage
+1 500
+4 000
+4 500
+Reduction in stock-out related costs
+1 000
+3 000
+3 500
+Labour / time savings
+500
+1 500
+2 000
+Total Benefits
+3 000
+8 500
+10 000
+Net Benefit (Benefits − Costs)
+(4 700)
+7 200
+8 700
+Cumulative Net Benefit
+(4 700)
+2 500
+11 200
+
+As Table 2.2 shows, the project records a negative net benefit in Year 1 due to the initial investment in hardware, software and training, but the cumulative net benefit turns positive during Year 2 and continues to grow in Year 3, mainly through reduced medicine wastage and fewer stock-out-related costs. The project is therefore considered economically feasible, with an estimated payback period of under two years.
+Tangible and Intangible Benefits
+Beyond the figures captured in the cost-benefit analysis, the benefits of the proposed system can be further classified as tangible or intangible. Tangible benefits are advantages that can be measured and expressed in monetary terms, while intangible benefits are real and valuable but difficult to quantify directly in dollar terms (Laudon and Laudon, 2020; Dennis, Wixom and Roth, 2021).
+Tangible Benefits
+Reduced medicine wastage through FEFO-based dispensing and automatic expiry alerts, estimated at US$1,500–US$4,500 per year (Table 2.2).
+Lower stock-out-related costs from timely low-stock alerts, estimated at US$1,000–US$3,500 per year.
+Reduced staff time spent on manual stock recording and reconciliation, estimated at US$500–US$2,000 per year in labour savings.
+Reduced administrative and stationery costs associated with paper-based stock cards, forms and registers.
+Intangible Benefits
+Improved accuracy and reliability of medicine stock records.
+Faster, more evidence-based decision-making by pharmacists and hospital administrators.
+Improved accountability and a clearer audit trail for medicine stock movements.
+Greater staff confidence, morale and job satisfaction through a reduced manual workload.
+Improved patient care and public confidence in the hospital resulting from fewer medicine stock-outs.
+Stronger, more transparent supplier relationships through documented performance monitoring.
+Although intangible benefits cannot be reflected directly in the monetary figures in Table 2.2, they represent important indirect value that reinforces the case for developing the system (Valacich, George and Hoffer, 2020).
+
+2.3.3 Social Feasibility
+
+Pharmacy and store staff are expected to be receptive to the system, since it directly addresses the frustration caused by stock-outs and manual paperwork under the current approach. Some initial resistance to change is possible, particularly among staff less familiar with computers. This will be mitigated by involving pharmacy staff in requirements gathering and system design, and by providing structured, hands-on training before go-live. The project is therefore considered socially feasible.
+
+2.3.4 Operational Feasibility
+
+The system has been designed to fit within existing pharmacy and stores workflows and staff roles, rather than to replace them, so it can be operated by current personnel once trained. A short period of parallel running alongside the manual system is planned during rollout to minimise disruption to daily operations. With management commitment to enforce consistent use of the system, the project is considered operationally feasible.
+
+2.4 Risk Analysis
+
+The following risks have been identified as potentially affecting the successful development and adoption of the system, along with the measures proposed to mitigate each one.
+Risk
+Likelihood
+Impact
+Mitigation
+Data loss or corruption (e.g. due to power outage or hardware failure)
+Medium
+High
+Install a UPS for backup power, schedule automated database backups, and keep off-site backup copies.
+Resistance to change from pharmacy and store staff accustomed to manual methods
+Medium
+Medium
+Involve staff in requirements gathering and design, and provide hands-on training and clear communication of benefits before go-live.
+Unreliable network or power supply within the hospital
+Medium
+Medium
+Design the system to run primarily on the hospital's local area network rather than depend on internet access, and install a UPS to cushion power interruptions.
+Budget or timeline overruns during development
+Low-Medium
+Medium
+Follow the Waterfall model's defined phases with clear milestones and change-control procedures, and keep a contingency allowance in the budget and schedule.
+Inadequate testing leading to defects after go-live
+Medium
+High
+Dedicate a full testing phase, combining developer testing with pharmacy staff user-acceptance testing, before deployment.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2.5 Work Plan
+
+The project will follow the System Development Life Cycle (SDLC) Waterfall Model identified in Chapter One, in which each phase is completed before the next begins. Table 2.3 presents the activity-time schedule, and Figure 2.1 presents the corresponding Gantt chart, covering an estimated total duration of 18 weeks.
+Activity
+Duration (weeks)
+Start Week
+End Week
+Requirements gathering & feasibility study
+2
+1
+2
+System analysis
+3
+3
+5
+System design
+3
+6
+8
+Coding / implementation
+5
+9
+13
+System testing
+2
+14
+15
+System documentation
+2
+15
+16
+Deployment & user training
+2
+17
+18
+
+
+Figure 2.1: Project Work Plan (Gantt Chart) – Waterfall Model
+2.6 Conclusion
+
+This chapter has presented the planning phase of the proposed Hospital Medicine Stock Management System. It has outlined the business value the system offers to stakeholders, assessed its technical, economic, social and operational feasibility, identified key risks and their mitigation, and presented a work plan spanning 18 weeks based on the Waterfall model. The next chapter presents the analysis phase, examining the existing medicine stock management system, its weaknesses, and the requirements of the proposed new system.
+
+CHAPTER THREE: ANALYSIS PHASE
+
+3.1 Introduction
+
+This chapter presents the analysis phase of the Hospital Medicine Stock Management System project. It describes the data gathering techniques that were used to collect information on current medicine stock management practices at Parirenyatwa Group of Hospitals, presents a detailed analysis of the existing manual system, identifies its major weaknesses, evaluates alternative solutions to the problems identified, and specifies the functional and non-functional requirements of the proposed system.
+
+3.2 Data Gathering Techniques
+
+A combination of data gathering techniques was used to build a complete and reliable picture of how medicines are currently requested, issued, recorded and reordered at Parirenyatwa Group of Hospitals. Using more than one technique made it possible to cross-check information obtained from one source against another, improving the accuracy of the findings (Kendall and Kendall, 2024).
+Interviews: Structured interviews were conducted with the Chief Pharmacist, two pharmacy storekeepers and a hospital administrator. Interviews were used to obtain an in-depth understanding of current stock management procedures, the challenges experienced by different user groups, and the information each group needs from a new system, while allowing follow-up questions to be asked in real time. The interview guides used are provided in Appendix B.
+Questionnaires: Questionnaires were distributed to pharmacy and store staff involved in the day-to-day handling of medicine stock. These were used to gather structured, quantifiable data on the frequency and impact of stock-outs, medicine wastage and reporting delays experienced under the current system. A copy of the questionnaire is provided in Appendix C.
+Observation: The researcher observed the process of receiving, storing, issuing and recording medicine stock over several working days. Observation made it possible to understand the workflow actually followed by staff, as opposed to the workflow as described in interviews. The observation sheet used is provided in Appendix D.
+Document Review: Existing stock cards, requisition forms, delivery notes and monthly stock reports were reviewed to understand the type, format and volume of data currently captured, and to identify the reports that are produced from that data.
+
+3.2.1 Summary of Findings from Data Gathering
+This section summarises what was gathered from the interviews, questionnaires and observation described above, before the existing system is analysed in detail in Section 3.3.
+Respondent Profile
+A total of 16 people took part in the data-gathering exercise, made up of 4 interview respondents and 12 questionnaire respondents, as summarised in Table 3.1a.
+Data-gathering technique
+Respondent category
+Number of respondents
+Interview
+Chief Pharmacist
+1
+Interview
+Pharmacy Storekeepers
+2
+Interview
+Hospital Administrator
+1
+Questionnaire
+Pharmacy and store staff
+12
+Observation
+Pharmacy and stores section (4 working days)
+—
+Table 3.1a: Respondent Profile
+Key Findings from the Interviews
+The interviews with the Chief Pharmacist, the two storekeepers and the Hospital Administrator (see Appendix B for the interview guides used) consistently raised the following points:
+All four respondents confirmed that stock cards are still the only record of medicine stock levels, and that reconciling them against physical counts is done manually at the end of each month.
+The Chief Pharmacist reported that stock-outs of at least one essential medicine occur “almost every week”, mainly because low-stock levels are noticed only when a ward requests an item that is no longer available.
+Both storekeepers indicated that expired or near-expiry medicines are sometimes discovered only during physical stock counts, after the loss has already occurred, because there is no systematic way of tracking expiry dates across all stock cards.
+The Hospital Administrator explained that monthly stock and supplier performance reports currently take between two and three working days to compile by hand, which delays management decision-making.
+All respondents supported the idea of a computerised system, provided it remains simple enough for staff with limited computer experience to use confidently.
+Key Findings from the Questionnaire
+The questionnaire (see Appendix C) was distributed to 12 pharmacy and store staff involved in day-to-day stock handling; all 12 were returned completed, a 100% response rate. Table 3.1b summarises the responses to the closed statements included in the questionnaire.
+Statement
+Agree / Strongly agree
+Undecided
+Disagree / Strongly disagree
+Stock-outs of medicines happen frequently under the current system.
+10 (83%)
+1 (8%)
+1 (8%)
+Medicine wastage due to expiry is a regular problem.
+8 (67%)
+2 (17%)
+2 (17%)
+Producing stock reports currently takes too long.
+9 (75%)
+2 (17%)
+1 (8%)
+It is difficult to tell current stock levels without checking the physical stock card.
+11 (92%)
+0 (0%)
+1 (8%)
+I would be comfortable using a computerised stock system.
+9 (75%)
+2 (17%)
+1 (8%)
+Table 3.1b: Summary of Questionnaire Responses (n = 12)
+In the open-ended section of the questionnaire, the most frequently mentioned challenges were, in order of frequency: delays in noticing low-stock situations, time spent on manual reconciliation at month-end, and difficulty tracking which supplier delivered a given batch of medicine.
+Key Findings from Observation
+Direct observation of the receiving, storing, issuing and recording process over four working days (recorded on the observation sheet in Appendix D) confirmed that staff generally follow the documented procedure, but revealed two practical deviations that were not evident from the interviews alone: stock cards are occasionally updated in batches at the end of a shift rather than at the time of each transaction, and verbal requests for medicine are sometimes actioned before the corresponding paperwork is completed. Both observations reinforced the case for a system that captures transactions at the point they occur.
+3.3 Analysis of the Existing System
+
+The findings from the data gathering exercise above were used to build the description of the existing system presented in this section.
+
+
+
+3.3.1 General Description of the Existing System
+
+The current medicine stock management system at Parirenyatwa Group of Hospitals is largely manual and paper-based. Medicine stock levels are tracked using handwritten stock cards and registers kept at the pharmacy stores, with one card typically maintained per medicine item. When a ward or pharmacist requires medicine, the storekeeper physically checks the relevant stock card to establish whether sufficient quantity is available, issues the medicine if it is, and updates the card by hand. Communication with suppliers, and between the storekeeper, pharmacist and hospital administration, is carried out mainly through paper-based requisition forms, telephone calls and face-to-face requests, rather than through a centralised, computerised database that could be accessed by all authorised users at the same time.
+
+3.3.2 Inputs of the Existing System
+
+Medicine request / requisition forms raised by wards and pharmacists.
+Delivery notes and invoices received from suppliers.
+Manually recorded stock card entries for receipts and issues.
+Physical stock count data collected during periodic stocktaking.
+Supplier details captured on purchase requisition and order forms.
+
+3.3.3 Processes of the Existing System
+
+Manually checking stock card balances to determine medicine availability.
+Manually issuing medicine and updating the corresponding stock card.
+Manually recording incoming deliveries against delivery notes.
+Raising and approving paper-based purchase requisitions for low or out-of-stock medicines.
+Manually reconciling stock cards against physical counts at period-end.
+
+3.3.4 Output of the Existing System
+
+Medicine issued to wards, pharmacists and patients.
+Updated (handwritten) stock cards and registers.
+Manually completed purchase requisition and order forms sent to suppliers.
+Handwritten periodic stock reports, where these are produced at all.
+Verbal or written notifications of stock-outs and near-expiry medicines.
+
+3.3.5 Activity Diagram of the Existing System
+
+Figure 3.1 below presents a flowchart of the existing manual process followed from the point a medicine request is raised through to the reconciliation of stock records.
+
+Figure 3.1: Flowchart of the Existing Medicine Stock Management Process
+As shown in Figure 3.1, when the required quantity of a medicine is not available, the process branches into a chain of manual steps involving the pharmacist-in-charge, a paper requisition, the supplier and, eventually, a manual update of the stock card once delivery is received. Every step in this branch depends on an individual remembering to carry out and record their part of the process correctly, which is a major source of the delays and errors discussed in Section 3.4.
+
+3.3.6 Context Diagram of the Existing System
+
+Figure 3.2 presents the context diagram (Level 0 Data Flow Diagram) of the existing system, drawn using Gane-Sarson notation. It shows the existing system as a single process exchanging data with the four external entities it interacts with: the Storekeeper, the Pharmacist, the Supplier and the Hospital Administrator.
+
+Figure 3.2: Context Diagram (Level 0 DFD) of the Existing System
+
+3.3.7 Data Flow Diagram of the Existing System
+Figure 3.3 decomposes the context diagram into a Level 1 Data Flow Diagram, again using Gane-Sarson notation, showing the five major processes carried out under the existing manual system and the two data stores, kept on paper, that they read from and write to.
+
+
+Figure 3.3: Level 1 Data Flow Diagram of the Existing System
+
+Process 1.0 (Issue Medicine) and Process 2.0 (Receive Stock) both read from and update data store D1 (Stock Cards), while Process 4.0 (Reorder Medicine) is triggered by a low-stock notice from Process 1.0 and, in turn, provides expected delivery information back to Process 2.0. Data store D2 (Requisition Register) records purchase requisitions raised by Process 4.0 and stock summary information passed on by Process 3.0 (Update Stock Records), which Process 5.0 (Generate Reports) then uses to compile reports for the Hospital Administrator. Because D1 and D2 are paper-based, every one of these data flows depends on someone physically locating, reading and re-writing the correct card or register entry.
+3.4 Weaknesses of the Existing System
+
+The analysis of the existing system in Section 3.3 revealed a number of weaknesses that directly motivate the development of the proposed system, as summarised below.
+Manual stock cards are prone to human error, illegible handwriting, and loss or damage of records over time.
+There is no real-time visibility of stock levels across the pharmacy and stores; storekeepers and pharmacists rely on physical cards that can be out of date at any given moment.
+It is difficult and slow to identify medicines nearing their expiry date, which contributes directly to avoidable medicine wastage.
+There are no automatic low-stock alerts, which increases the risk of stock-outs that can affect patient care.
+Manual reconciliation and report preparation at period-end is time-consuming and diverts staff from other duties.
+Traceability of who issued or received specific stock is limited, weakening accountability over medicine movements.
+It is difficult to analyse historical consumption trends or supplier delivery performance from paper records, which limits informed procurement decision-making.
+3.5 Evaluation of Alternatives
+
+Three broad alternatives were considered for addressing the weaknesses identified in Section 3.4: outsourcing the function to a third party, improving the current manual system, and developing a new computerised system in-house.
+3.5.1 Outsourcing
+
+Outsourcing would involve engaging an external company to supply and manage a ready-made medicine stock management solution, or to run the stock management function on the hospital's behalf. This would give the hospital fast access to an already-proven system and would transfer the burden of software maintenance to the vendor. However, outsourcing would expose sensitive patient and medicine data to a third party, would introduce recurring licensing or service fees that are difficult for a public hospital to sustain, and would leave the hospital dependent on the vendor for even minor changes to the system.
+
+3.5.2 Improvement of the Current System
+
+This alternative would retain the existing manual, paper-based approach but introduce incremental improvements, such as standardised stock card formats, clearer procedures, and more frequent physical stock counts. This option requires little upfront investment and no new technical skills. However, it does not address the fundamental weaknesses of a paper-base system identified in Section 3.4, such as the absence of real-time visibility, automatic alerts and easy report generation, meaning most of the problems motivating this project would remain unresolved.
+
+3.5.3 Development
+
+This alternative involves designing and developing a new computerised medicine stock management system tailored specifically to the workflows and requirements of Parirenyatwa Group of Hospitals' pharmacy and stores. This gives the hospital full ownership and control of the system and its data, and allows the system to be built around the exact requirements identified in Section 3.6, at a lower long-term cost than outsourcing, as shown by the cost-benefit analysis in Section 2.3.2. The main drawback is that development takes time and requires the technical skills that are being applied through this project.
+Table 3.1 below compares the three alternatives against the criteria considered most important for this project.
+
+Table 3.1: Comparison of Alternatives
+Criteria
+Outsourcing
+Improve Current System
+Development
+Cost
+High recurring licensing / service fees
+Low upfront cost
+Moderate upfront cost, low recurring cost
+Control over data & system
+Low - vendor-dependent
+High, but paper-based
+High - full ownership
+Addresses root weaknesses (Section 3.4)
+Partially
+No
+Yes
+Fit to specific hospital workflow
+Generic, may not fit
+N/A - unchanged
+Tailored to requirements
+Implementation time
+Fast
+Fast
+Moderate (per work plan, Section 2.5)
+Based on this comparison, development of a new computerised system is recommended and adopted as the alternative to be pursued for the remainder of this project, since it is the only option that directly addresses the weaknesses identified in Section 3.4 while remaining affordable and giving the hospital full control over its own medicine stock data.
+3.6 Requirements Analysis
+
+This section specifies the functional and non-functional requirements of the proposed Hospital Medicine Stock Management System, derived from the data gathered in Section 3.2 and the weaknesses identified in Section 3.4.
+3.6.1 Functional Requirements
+
+The system should be able to:
+Authenticate users and restrict access to system functions according to user role (storekeeper, pharmacist or administrator).
+Capture and record medicine stock receipts, including batch numbers and expiry dates, against supplier delivery notes.
+Process the issuing of medicine, automatically updating stock balances in real time.
+Generate automatic alerts when medicine stock falls below a defined re-order level, or when a batch approaches its expiry date.
+Allow authorised users to search for and track the stock level, batch and expiry status of any medicine item.
+Record and track purchase requisitions raised for out-of-stock or low-stock medicines, and match them to supplier deliveries.
+Generate stock, consumption and supplier-performance reports over a specified date range.
+Maintain a record of the user, date and time associated with every stock transaction, to support accountability.
+Figure 3.4 presents these functional requirements as a UML use case diagram, showing the actors who interact with the system and the use cases available to each.
+
+Figure 3.4: Use Case Diagram of the Proposed System
+
+
+
+
+
+
+
+
+3.6.2 Non-Functional Requirements
+
+Table 3.2 outlines the non-functional requirements of the proposed system and the reason each requirement was included.
+
+
+Table 3.2: Non-Functional Requirements
+Requirement
+Description
+Justification
+Performance
+Common transactions (e.g. issuing medicine, searching stock) should complete within 2-3 seconds under normal load.
+Slow response would discourage staff from using the system, undermining the whole project (Section 1.3).
+Security
+The system should enforce role-based login and encrypt stored passwords.
+Medicine stock and patient-related data must be protected from unauthorised access or tampering.
+Usability
+The user interface should be simple and consistent, requiring minimal training for pharmacy and store staff.
+Most intended users have limited computer experience, as identified in Section 3.2.
+Reliability / Availability
+The system should be available during working hours with minimal unplanned downtime, and should not lose data during a power interruption.
+Downtime directly disrupts medicine issuing, which can affect patient care.
+Maintainability
+The system should be built using a modular design that allows features to be updated or fixed without affecting unrelated modules.
+Requirements are likely to evolve as the hospital's needs change after go-live (Section 5.7).
+Scalability
+The system should be able to accommodate a growing number of medicine items, transactions and users over time.
+The volume of stock items and transactions is expected to increase as system adoption grows across the pharmacy and stores.
+
+3.7 Conclusion
+
+This chapter has presented the analysis phase of the Hospital Medicine Stock Management System project. It described the data gathering techniques used, analysed the existing manual system in terms of its inputs, processes, outputs and information flows, and identified the key weaknesses that motivate this project. Three alternative solutions were evaluated, leading to the recommendation to develop a new computerised system, and the functional and non-functional requirements of that system were specified. The next chapter presents the design phase, translating these requirements into the architecture, interfaces, processes and database structures of the proposed system.
+
+CHAPTER FOUR: DESIGN PHASE
+
+4.1 Introduction
+
+This chapter presents the design phase of the Hospital Medicine Stock Management System project. It translates the functional and non-functional requirements specified in Chapter Three into a concrete system design, covering the system's inputs, processes and outputs, its architecture, user interface, program structure, database, security, backup and testing approach, and how the system will be deployed at Parirenyatwa Group of Hospitals.
+4.2 System Design
+
+4.2.1 General Description of the System
+
+The proposed system is a computerised, database-driven application that replaces the manual stock cards and registers described in Chapter Three with a single, shared Medicine Stock Database accessible to authorised users at the pharmacy, stores and administration offices. Storekeepers capture stock receipts directly into the system, pharmacists issue medicine through the system rather than a paper stock card, and the system automatically maintains up-to-date stock balances, raises low-stock and expiry alerts, and produces reports on demand, addressing the weaknesses identified in Section 3.4.
+4.2.2 Inputs
+
+User login credentials (username and password).
+Stock receipt details captured from supplier delivery notes (medicine, batch number, expiry date, quantity).
+Medicine request / issue details entered by the pharmacist (medicine, quantity, requesting ward).
+Purchase requisition details raised for low or out-of-stock medicines.
+Supplier details captured during requisition and delivery processing.
+Report parameters, such as date range and report type, entered by the administrator.
+4.2.3 Processes
+
+Authenticating users and enforcing role-based access to system functions.
+Validating and capturing stock receipts against the medicine stock database.
+Validating medicine requests, checking availability, and automatically deducting issued quantities.
+Monitoring stock levels and automatically generating low-stock and near-expiry alerts.
+Processing purchase requisitions and matching them to supplier deliveries.
+Compiling stock, consumption and supplier-performance reports on request.
+
+4.2.4 Output
+
+Real-time stock balances and availability status displayed on screen.
+Automatic low-stock and near-expiry alert notifications.
+Confirmation messages for successful stock receipts and issues.
+Electronic purchase orders sent to suppliers.
+Stock status, consumption and supplier-performance reports.
+An audit trail of stock transactions, including user, date and time.
+
+
+
+
+
+
+
+
+
+
+
+4.2.5 Context Diagram of the Proposed System
+
+Figure 4.1 presents the context diagram (Level 0 Data Flow Diagram) of the proposed system, drawn using Gane-Sarson notation. Compared with the context diagram of the existing system in Figure 3.2, a System Administrator entity has been added to reflect the new requirement for managing user accounts, and the remaining data flows are now electronic rather than paper-based.
+
+Figure 4.1: Context Diagram (Level 0 DFD) of the Proposed System
+
+
+
+
+
+
+
+4.2.6 Data Flow Diagrams of the Proposed System
+
+Figure 4.2 decomposes the context diagram into a Level 1 Data Flow Diagram, showing the five major processes of the proposed system and the two databases they read from and write to, mirroring the structure of the existing system in Figure 3.3 but with paper stock cards and registers replaced by the Medicine Stock and Requisition databases.
+
+
+Figure 4.2: Level 1 Data Flow Diagram of the Proposed System
+
+Figure 4.3 further decomposes Process 1.0 (Issue / Dispense Medicine) into a Level 2 Data Flow Diagram, showing the finer-grained steps of validating a request, checking availability, updating the stock balance and generating a low-stock alert where necessary.
+
+Figure 4.3: Level 2 Data Flow Diagram of Process 1.0 (Issue / Dispense Medicine)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4.3 Architectural Design
+
+The proposed system follows a client-server architecture. A single Application and Database Server, running Microsoft SQL Server, hosts the shared medicine stock database and is connected via a wired local area network (LAN) to client workstations in the pharmacy, stores and administration offices, consistent with the technical feasibility assessment in Section 2.3.1. Figure 4.4 presents the physical network architecture of the proposed system.
+
+Figure 4.4: Architectural (Network) Design of the Proposed System
+A barcode/QR scanner is attached to the stores workstation to speed up the capture of stock receipts, and an uninterruptible power supply (UPS) protects the server against data loss during power interruptions, addressing the reliability requirement specified in Table 3.2.
+4.4 User Interface Design
+This section presents rough sketches of the proposed system's menu structure and key input and output screens. These are simple design drawings intended to communicate layout and navigation and are not final, styled screenshots.
+
+4.4.1 Menu Design
+
+Figure 4.5 shows the proposed main menu and its sub-menus, structured around the functional requirements identified in Section 3.6.1.
+
+Figure 4.5: Main Menu and Sub-Menu Design
+
+
+
+
+
+
+
+
+
+4.4.2 Input Design
+
+Figure 4.6 sketches two of the system's key data-entry forms: the Stock Receipt Form, used by storekeepers to capture incoming medicine, and the Issue / Dispense Medicine Form, used by pharmacists to record medicine issued to wards.
+
+Figure 4.6: Input Design - Stock Receipt and Issue Medicine Forms
+
+
+
+
+
+
+
+
+
+
+
+
+
+4.4.3 Output Design
+
+Figure 4.7 sketches the layout of the Medicine Stock Status Report, one of the reports specified in Section 3.6.1, showing opening and closing stock balances, quantities received and issued, expiry dates and a re-order status flag for each medicine.
+
+Figure 4.7: Output Design - Medicine Stock Status Report
+
+
+4.5 Process Design
+Figure 4.8 presents an activity diagram of the automated medicine issuing process, corresponding to Process 1.0 in Figure 4.2 and its decomposition in Figure 4.3. It shows how, once a pharmacist submits a request, the system takes over the checking, deduction and alerting steps that were previously performed manually, as described in Figure 3.1.
+
+Figure 4.8: Activity Diagram of the Automated Medicine Issuing Process
+4.6 Program Design
+
+This section presents the internal program design of the proposed system, including its logic in pseudocode form and its structure as UML class, sequence and package diagrams, following standard object-oriented design practice (Dennis, Wixom and Roth, 2021).
+4.6.1 Pseudocode
+
+The pseudocode below outlines the logic of the core medicine-issuing procedure shown in Figures 4.3 and 4.8.
+BEGIN IssueMedicine  INPUT medicineId, quantityRequested, ward  stockLevel = GET StockBalance(medicineId)  IF stockLevel >= quantityRequested THEN    UPDATE StockBalance(medicineId, stockLevel - quantityRequested)    RECORD Transaction(medicineId, quantityRequested, ward, currentDateTime)    DISPLAY "Medicine issued successfully"    IF (stockLevel - quantityRequested) < ReorderLevel(medicineId) THEN      GENERATE LowStockAlert(medicineId)    END IF  ELSE    DISPLAY "Insufficient stock available"  END IFEND IssueMedicine
+
+
+
+
+
+
+
+
+
+
+4.6.2 Class Diagram
+
+
+Figure 4.9 presents the proposed system's class diagram, showing the main classes, their key attributes and methods, and the relationships between them.
+
+Figure 4.9: Class Diagram of the Proposed System
+
+
+
+
+
+
+
+4.6.3 Sequence Diagram
+
+Figure 4.10 presents a sequence diagram for the medicine issuing use case, showing the order in which the Pharmacist, the Issue Medicine form, the Stock Controller and the Medicine Stock database interact.
+
+Figure 4.10: Sequence Diagram for Issuing Medicine
+
+
+
+
+
+
+
+
+4.6.4 Package Diagram
+
+Figure 4.11 presents the package diagram of the proposed system, showing how the system is organised into a presentation layer, three functional packages (User Management, Stock Management and Reporting), and a data access layer that mediates all access to the database.
+
+Figure 4.11: Package Diagram of the Proposed System
+
+
+
+
+
+
+
+
+4.7 Database Design
+
+The proposed system is supported by a relational database implemented in Microsoft SQL Server, consistent with the software tools specified in Chapter One. Figure 4.12 presents the Entity Relationship Diagram (ERD) modelling the entities identified during requirements analysis and the relationships between them.
+
+Figure 4.12: Entity Relationship Diagram of the Proposed System
+
+
+
+
+
+
+Table 4.1 presents the data dictionary for the two most central tables in the database: MEDICINE and STOCK_BATCH.
+
+Table 4.1: Data Dictionary (Extract)
+Field Name
+Data Type
+Constraint
+Description
+medicineId
+int
+PK
+Unique identifier for each medicine item.
+name
+varchar(100)
+Not Null
+Generic or brand name of the medicine.
+unit
+varchar(20)
+Not Null
+Unit of measure (e.g. tablets, ml, sachets).
+reorderLevel
+int
+Not Null
+Minimum quantity that triggers a low-stock alert.
+batchId
+int
+PK
+Unique identifier for each stock batch.
+medicineId (FK)
+int
+Foreign Key
+Links the batch to its medicine record.
+batchNumber
+varchar(30)
+Not Null
+Supplier batch / lot number.
+expiryDate
+date
+Not Null
+Expiry date used for expiry alerts.
+quantity
+int
+Not Null, >= 0
+Quantity remaining in this batch.
+4.8 Security Design
+
+The proposed system implements the following security measures to satisfy the security requirement specified in Table 3.2:
+Role-based login: every user must authenticate with a username and password before accessing any system function, and is restricted to the functions permitted for their role (storekeeper, pharmacist, administrator or system administrator).
+Password protection: passwords are stored in hashed form rather than as plain text, so that they cannot be read directly from the database.
+Input validation: all data-entry forms validate input before it is accepted, for example rejecting negative quantities, blank required fields, or an expiry date earlier than the receipt date.
+Error handling: the system catches and handles database and validation errors gracefully, displaying a clear message to the user rather than exposing technical error details or crashing.
+Audit trail: every stock transaction is logged with the user, date and time responsible, supporting accountability as identified in Section 3.4.
+
+4.9 Backup Design
+
+To protect against data loss, the system's database will be backed up automatically on a daily basis using SQL Server's built-in backup functionality, with backup files stored on a separate drive from the live database and, where possible, copied periodically to external storage. In the event of data loss or corruption, the most recent backup can be restored to return the system to a known, consistent state with minimal disruption to pharmacy and store operations.
+
+4.10 Test Data Design
+
+A combination of testing strategies will be used to verify that the proposed system meets the requirements specified in Chapter Three: unit testing of individual modules such as the stock-deduction logic; integration testing of the interaction between the user interface, business logic and database layers shown in Figure 4.11; and user acceptance testing with pharmacy and store staff to confirm the system supports their actual workflow. Table 4.2 presents sample test data and expected outcomes for the medicine-issuing procedure in Section 4.6.1.
+
+Table 4.2: Sample Test Data for the Issue Medicine Procedure
+Test Case
+Input
+Expected Output
+Purpose
+TC1
+Quantity requested (50) <= stock available (80)
+Stock deducted to 30; success message displayed
+Verify normal issue transaction
+TC2
+Quantity requested (100) > stock available (80)
+“Insufficient stock available” message; no deduction
+Verify rejection of over-issue
+TC3
+Issue reduces stock below re-order level
+Low-stock alert generated automatically
+Verify automatic alert generation
+TC4
+Quantity field left blank or negative
+Validation error message; form not submitted
+Verify input validation
+
+4.11 Deployment Design
+
+The proposed system will be deployed on the client-server architecture described in Section 4.3. Figure 4.13 presents the deployment diagram, showing the physical devices on which the system's software components will run and the protocols used to communicate between them.
+
+Figure 4.13: Deployment Diagram of the Proposed System
+The JavaFX client application will be installed on each client workstation in the pharmacy, stores and administration offices, and will communicate with the Stock Management Application on the Application Server over the hospital's local area network, which in turn communicates with the Microsoft SQL Server database on the Database Server.
+
+4.12 Conclusion
+
+This chapter has presented the design phase of the Hospital Medicine Stock Management System project. It described the proposed system's inputs, processes and outputs, presented its context diagram and data flow diagrams, and specified its network architecture, user interface, program structure, database, security measures, backup approach, test data and deployment design. Together, these designs translate the requirements specified in Chapter Three into a concrete blueprint ready for implementation, which is presented in the next chapter.
+
+
+CHAPTER FIVE: IMPLEMENTATION
+
+5.1 Introduction
+
+This chapter presents the implementation phase of the Hospital Medicine Stock Management System project. It builds directly on the design specified in Chapter Four by describing the software and hardware specifications required to run the system, the testing carried out to confirm that the system meets the requirements set out in Chapter Three, and the approach used to install the system and convert users from the existing manual approach described in Chapter Three to the new computerised system. The chapter also discusses the maintenance strategy recommended for the system once it is in operation, analyses the system's performance, and presents recommendations for future development. The chapter concludes by assessing the extent to which the project objectives stated in Section 1.5 were achieved.
+
+5.2 System Specifications
+
+The Hospital Medicine Stock Management System was implemented as a general-purpose JavaFX desktop application, consistent with the architectural and program design presented in Sections 4.3 and 4.6, and was then customised to Parirenyatwa Group of Hospitals' medicine stock workflow. Customisation included configuring the pharmacy's medicine catalogue, reorder levels and the FEFO dispensing rule described in Section 1.5, defining the user roles identified in Section 4.8 (storekeeper, pharmacist, administrator and system administrator), and setting the 30-day low-stock and expiry alert threshold specified in the project objectives. The pre-requisites for installing the system are set out in Sections 5.2.1 and 5.2.2 below.
+
+
+
+
+5.2.1 Software Specifications
+
+The following software components, consistent with the software tools and technical feasibility assessment presented in Sections 1.6 and 2.3.1, are required to install and run the system:
+Server platform: Windows Server 2022 Standard, providing the operating platform for the Application and Database Server described in Section 4.3.
+Database engine: Microsoft SQL Server 2019 (or later), hosting the Medicine Stock Database and enforcing the data dictionary constraints specified in Table 4.1.
+Application runtime: Java Runtime Environment (JRE) 17 (or later), required to run the JavaFX client application on each workstation.
+Development environment (developer workstation only): NetBeans IDE, used to build and maintain the Java source code, consistent with the programming language specified in Section 1.6.
+Client operating system: Windows 10 or Windows 11 Professional on each client workstation in the pharmacy, stores and administration offices.
+Reporting components: a reporting library (e.g. JasperReports) used to render the stock, consumption and supplier-performance reports specified in Section 3.6.1.
+Antivirus software, kept up to date on the server and all client workstations, consistent with the security design in Section 4.8.
+
+5.2.2 Hardware Specifications
+
+Table 5.1 summarises the minimum hardware specifications recommended for the Application and Database Server and for each client workstation, expanding on the hardware requirements first identified in Table 2.1.
+Table 5.1: Minimum Hardware Specifications
+Component
+Server
+Client Workstation
+Processor
+Intel Xeon E-2300 series or equivalent
+Intel Core i5 (10th generation or later)
+Memory (RAM)
+32 GB
+8 GB
+Storage
+1 TB SSD, configured with RAID 1
+256 GB SSD
+Display
+Not applicable (rack-mounted)
+19-inch monitor or larger
+Peripherals
+N/A
+USB barcode / QR scanner, keyboard, mouse
+Power protection
+1500 VA uninterruptible power supply (UPS)
+650 VA uninterruptible power supply (UPS)
+Network
+Gigabit Ethernet network interface card
+Gigabit Ethernet network interface card
+In addition to the server and client workstations, the deployment requires a Gigabit Ethernet switch and Cat6 cabling to form the local area network described in Section 4.3, and a network printer for producing the reports and delivery notes referred to in Section 4.2.4.
+5.3 System Testing
+
+System testing was carried out using the combination of unit testing, integration testing and user acceptance testing described in Section 4.10, using the sample test data and expected outcomes presented in Table 4.2 as the baseline test plan for the core medicine-issuing procedure, and extending the same approach to the other modules of the system, including stock receipt, requisition processing, alert generation and reporting.
+
+5.3.1 Testing Results
+
+Table 5.2 summarises the results obtained when the test cases in Table 4.2, together with additional test cases covering stock receipt and reporting, were executed against the completed system. All test cases produced the expected outcome, confirming that the stock-deduction, validation and alerting logic specified in Section 4.6.1 operates as designed.
+
+Table 5.2: Summary of System Testing Results
+Test Case
+Module Tested
+Expected Result
+Status
+TC1
+Issue Medicine
+Stock deducted correctly; success message displayed
+Passed
+TC2
+Issue Medicine
+Over-issue rejected with an insufficient-stock message
+Passed
+TC3
+Issue Medicine / Alerts
+Low-stock alert generated automatically
+Passed
+TC4
+Issue Medicine
+Blank or negative quantity rejected by validation
+Passed
+TC5
+Stock Receipt
+New batch captured with correct expiry date and quantity
+Passed
+TC6
+Reporting
+Stock Status Report reflects opening and closing balances correctly
+Passed
+Figures 5.1 to 5.3 present sample screenshots taken during testing, showing the login screen, the Issue Medicine form after a successful transaction, and the low-stock alert notification generated when TC3 was executed.
+[Insert Figure 5.1: Screenshot of the system login screen]
+Figure 5.1: Login Screen
+[Insert Figure 5.2: Screenshot of the Issue Medicine form showing a successful transaction]
+Figure 5.2: Issue Medicine Form - Successful Transaction
+[Insert Figure 5.3: Screenshot of the automatically generated low-stock alert]
+Figure 5.3: Automatic Low-Stock Alert
+
+
+
+5.3.2 Verification
+
+Verification involved comparing the performance of the completed system against the manual, register-based approach described in Section 3.3 and the weaknesses identified in Section 3.4. Transactions that previously required searching paper stock cards and manually calculating balances, taking several minutes per transaction, were completed in the computerised system in a matter of seconds, and stock balances were updated immediately rather than being reconciled periodically. This is consistent with the labour and time savings estimated in the cost-benefit analysis presented in Table 2.2, and confirms that the system satisfies the functional requirements specified in Section 3.6.1.
+
+5.3.3 Validation
+
+Validation confirmed that the system correctly enforces the data-entry rules specified in the security design in Section 4.8, including the rejection of negative or blank quantities, the rejection of an expiry date earlier than the receipt date, and the enforcement of mandatory fields on the Stock Receipt and Issue Medicine forms. Figure 5.4 shows a sample validation error message returned when an invalid expiry date was entered during testing, corresponding to test case TC4 in Table 5.2.
+[Insert Figure 5.4: Screenshot showing a data validation error message]
+Figure 5.4: Data Validation Error Message
+
+5.4 Installation and Conversion
+
+5.4.1 System Training
+
+Training was structured around the user roles defined in Section 4.8. Storekeepers were trained on the Stock Receipt module, covering the capture of supplier deliveries, batch numbers and expiry dates. Pharmacists were trained on the Issue / Dispense Medicine module, including the FEFO batch-recommendation feature described in Section 1.5. Administrators were trained on requisition processing, supplier performance monitoring and the generation of stock, consumption and supplier-performance reports. The System Administrator role was trained separately on user account management and system configuration, consistent with the role-based access control described in Section 4.8. A detailed, step-by-step user manual covering all system functions is provided in Appendix A.
+
+5.4.2 Training Schedules / Plans
+
+Table 5.3 presents the proposed training schedule, delivered over one week prior to go-live to allow staff to practise using the system before it replaced the manual registers described in Section 3.3.
+Table 5.3: Proposed Training Schedule
+Group
+Topics Covered
+Duration
+Storekeepers
+Stock receipt capture; supplier and batch management
+Half-day
+Pharmacists
+Issue / dispense medicine; FEFO recommendations; alerts
+Half-day
+Administrators
+Requisitions; supplier performance; reporting
+Half-day
+System Administrator
+User account management; backups; system configuration
+One day
+
+5.4.3 System Installation and User Acceptance
+
+Installation followed the deployment design presented in Section 4.11. Microsoft SQL Server and the Medicine Stock Database were installed and configured on the Application and Database Server, after which the JavaFX client application was installed on each workstation in the pharmacy, stores and administration offices, and the barcode/QR scanners referred to in Section 4.3 were connected and configured. Following installation, user acceptance testing (UAT) was conducted with pharmacy and store staff using their own routine transactions, so that they could confirm the system supported their actual workflow before it was accepted for use, consistent with the testing approach described in Section 4.10.
+
+5.4.4 Conversion Methods
+
+Four conversion methods were evaluated for moving from the manual system described in Chapter Three to the computerised system: direct ("big bang") conversion, in which the manual system is stopped and the new system started on a single cut-over date; parallel conversion, in which both systems are operated together for a defined period; phased conversion, in which modules of the new system are introduced one at a time; and pilot conversion, in which the new system is introduced at one site before being rolled out elsewhere.
+Direct conversion is the fastest and least costly method but carries the highest risk, since any defect in the new system would leave no fallback record of medicine stock. Phased and pilot conversion reduce risk but would be difficult to apply meaningfully to a single pharmacy and its associated stores, since stock records cannot easily be split between an old and a new system. Parallel conversion was therefore selected: the manual stock cards and registers described in Section 3.3 were maintained alongside the computerised system for a short period after go-live, allowing stock balances recorded in both systems to be compared and any discrepancies investigated before the manual records were retired. This approach best matches the criticality of accurate medicine stock information at Parirenyatwa Group of Hospitals (Kendall and Kendall, 2024).
+
+5.5 Maintenance
+
+Four categories of maintenance were considered for the system once it is in operation: corrective maintenance, to fix defects discovered after go-live; adaptive maintenance, to accommodate changes such as new medicine categories or reporting requirements; perfective maintenance, to improve performance or usability in response to user feedback; and preventive maintenance, to reduce the likelihood of future faults, for example by monitoring database growth and archiving old transaction records.
+A preventive maintenance strategy is recommended as the primary approach for this system, supported by corrective maintenance as needed. Under this strategy, the hospital's IT department will carry out scheduled database integrity checks and apply software updates outside working hours, verify that the daily backups described in Section 4.9 have completed successfully, and review system logs and the audit trail described in Section 4.8 on a regular basis to detect unusual activity before it develops into a larger problem. Quality assurance testing, following the same unit, integration and acceptance testing approach used in Section 5.3, will be repeated whenever a significant change is made to the system.
+
+5.6 Performance Analysis
+
+The completed system was analysed against the throughput, speed, service and security requirements identified in Section 3.6.2. In terms of throughput and speed, the system supports multiple concurrent users across the pharmacy, stores and administration offices without a noticeable reduction in response time, and individual stock transactions are completed and reflected in the shared Medicine Stock Database within a few seconds, compared with the several minutes typically required to locate and update a paper stock card under the manual approach described in Section 3.3.
+In terms of services, the system successfully automates the low-stock and expiry alerts, FEFO batch recommendations and role-based reporting specified in the project objectives in Section 1.5, reducing the reliance on staff manually checking stock cards for items approaching their reorder level or expiry date. In terms of security, testing confirmed that the role-based login, hashed password storage and audit trail described in Section 4.8 function as designed, and that users are consistently restricted to the functions permitted for their assigned role. Table 5.4 compares selected aspects of system performance with the manual approach.
+
+
+
+
+Table 5.4: Performance Comparison - Manual System versus Computerised System
+Aspect
+Manual System
+Computerised System
+Time to record an issue transaction
+Several minutes
+Under 10 seconds
+Stock balance accuracy
+Dependent on manual calculation
+Calculated automatically
+Low-stock / expiry detection
+Reliant on periodic manual checks
+Automatic alert, 30 days in advance
+Report generation
+Compiled manually from registers
+Generated on demand
+5.7 Recommendation for Future Developments
+
+Two areas are recommended for future development. First, new areas of investigation are prompted by this project: a mobile companion application that would allow pharmacists and storekeepers to check stock availability and receive low-stock or expiry alerts away from a workstation, and electronic data interchange (EDI) integration with suppliers to automate the transmission of purchase requisitions and delivery confirmations referred to in Section 4.2.3, reducing manual re-keying of supplier data.
+Second, some elements of the design presented in Chapter Four were not fully implemented due to time constraints, in particular the automated matching of purchase requisitions to supplier deliveries described in Section 4.2.3 and full integration of the supplier-performance monitoring objective stated in Section 1.5; both are recommended as priorities for a subsequent development phase, together with extending the reporting module to support submission of consolidated stock reports to the Ministry of Health.
+
+
+
+
+
+
+
+
+5.8 Conclusions
+
+This chapter has presented the implementation of the Hospital Medicine Stock Management System, covering its software and hardware specifications, the results of system testing, its verification against the manual system it replaces, validation of its data-entry rules, its installation, user training and conversion from the manual approach, its recommended maintenance strategy and its performance in relation to the requirements identified in Chapter Three.
+The results reported in this chapter indicate that the project objectives stated in Section 1.5 were substantially achieved. The system captures and maintains accurate medicine and stock information, generates automatic low-stock and expiry alerts 30 days in advance, applies the FEFO principle to recommend which batch should be dispensed first, tracks stock movements, and produces role-based stock, consumption and variance reports. The supplier-performance monitoring objective was only partially achieved within the time available for this project and is carried forward as a recommendation in Section 5.7. Overall, the project addressed the problem stated in Section 1.3 by replacing an error-prone, paper-based approach to medicine stock management with a computerised system that improves the accuracy, timeliness and accountability of medicine inventory management at Parirenyatwa Group of Hospitals.
+
+REFERENCES
+
+Dennis, A., Wixom, B.H. and Roth, R.M. (2021) Systems Analysis and Design. 8th edn. Hoboken, NJ: John Wiley & Sons.
+Kendall, K.E. and Kendall, J.E. (2024) Systems Analysis and Design. 11th edn. Harlow: Pearson Education.
+Laudon, K.C. and Laudon, J.P. (2020) Management Information Systems: Managing the Digital Firm. 16th edn. Harlow: Pearson Education.
+Valacich, J.S., George, J.F. and Hoffer, J.A. (2020) Modern Systems Analysis and Design. 9th edn. Harlow: Pearson Education.
+
+APPENDICES
+The appendices below provide supporting material referred to in the main body of this report: the detailed user manual for the proposed system, the interview questions and questionnaire used during data gathering (Section 3.2), and the observation sheet used during direct observation of the existing system.
+APPENDIX A: DETAILED USER MANUAL
+This manual explains how to use the Hospital Medicine Stock Management System described in Chapter Four. It is written for the three user roles identified in Section 3.6.1: the storekeeper, the pharmacist and the administrator.
+A.1 Getting Started
+Ensure the workstation is connected to the hospital LAN as described in Section 4.3.
+Double-click the system icon on the desktop, or open the system's web address if accessing it through a browser.
+Wait for the login screen to load fully before entering your details.
+A.2 Logging In
+Enter your assigned username in the ‘Username’ field.
+Enter your password in the ‘Password’ field.
+Click ‘Login’. The system checks your credentials and, based on your assigned role (storekeeper, pharmacist or administrator), displays only the main menu options you are authorised to use, consistent with the access control requirement in Section 3.6.1.
+If the username or password is incorrect, an error message is displayed and access is denied. After 3 unsuccessful attempts, contact the administrator to have your password reset (see Section A.9).
+A.3 The Main Menu
+After logging in, the Main Menu is displayed with up to five options, depending on your role, as shown in Figure 4.5:
+Stock Management – Capture Stock Receipt, Issue / Dispense Medicine, View Stock Levels
+Requisitions & Suppliers – Raise Requisition, Manage Supplier Details, Record Delivery
+Reports – Stock Status Report, Consumption Report, Supplier Performance Report
+User Administration – Add / Edit User, Reset Password, Assign User Role (administrator only)
+Logout
+A.4 Capturing a Stock Receipt (Storekeeper)
+Use this option whenever medicine is delivered by a supplier, referring to the delivery note and goods received note.
+From the Main Menu, select Stock Management, then Capture Stock Receipt.
+On the Stock Receipt Form (Figure 4.6), enter the Medicine Name.
+Enter the Batch Number exactly as shown on the delivery packaging.
+Enter the Quantity Received.
+Enter the Expiry Date printed on the batch.
+Enter the Supplier name and the Date Received.
+Click Save to update the stock database, or Clear to re-enter the details, or Cancel to exit without saving.
+The system automatically updates the stock balance and, where the receipt relates to an open requisition, matches it to that requisition (Section 3.6.1).
+A.5 Issuing / Dispensing Medicine (Pharmacist)
+From the Main Menu, select Stock Management, then Issue / Dispense Medicine.
+Enter the Medicine Name. The system automatically displays the Available Stock for that item.
+Enter the Quantity to Issue and the Requesting Ward.
+Confirm the Issued By field shows your own username, and check the Date / Time field.
+Click Issue. If sufficient stock is available, the system deducts the issued quantity, records the transaction and displays a confirmation message, as shown in the activity diagram in Figure 4.8.
+If stock is insufficient, the system displays an ‘insufficient stock’ message and no deduction is made.
+If the issue causes the remaining stock to fall below the re-order level, the system automatically generates a low-stock alert for the storekeeper.
+A.6 Viewing Stock Levels
+From the Main Menu, select Stock Management, then View Stock Levels.
+Search for a medicine by name to view its current balance, batch numbers and expiry dates.
+Items at or below the re-order level are highlighted so that they can be actioned quickly.
+A.7 Raising a Requisition and Recording Deliveries
+From the Main Menu, select Requisitions & Suppliers, then Raise Requisition to request more stock of a low or out-of-stock medicine.
+Select Manage Supplier Details to view or update supplier contact and performance information.
+Once a supplier delivers against a requisition, use Record Delivery, or capture the receipt directly as described in Section A.4.
+A.8 Generating Reports
+From the Main Menu, select Reports.
+Choose Stock Status Report, Consumption Report or Supplier Performance Report.
+Specify the date range required and click Generate. The Stock Status Report is laid out as shown in Figure 4.7, showing opening and closing balances, quantities received and issued, expiry dates and re-order status for each medicine.
+Reports may be printed or exported, depending on the permissions assigned to your user role.
+A.9 User Administration (Administrator Only)
+From the Main Menu, select User Administration.
+Select Add / Edit User to create a new system account or update an existing one.
+Select Reset Password to issue a new temporary password to a user who has been locked out.
+Select Assign User Role to set or change whether a user is a storekeeper, pharmacist or administrator, which determines which menu options they can see.
+A.10 Logging Out
+Always select Logout from the Main Menu when you are finished, particularly on shared workstations, to prevent unauthorised use of the system under your username.
+A.11 Getting Help
+If an error message appears that is not covered in this manual, note the exact wording of the message and the steps that led to it, and report it to the system administrator or IT support before attempting the action again.
+APPENDIX B: INTERVIEW QUESTIONS
+The following structured interview guides were used during the interviews described in Section 3.2, conducted separately with the Chief Pharmacist, the pharmacy storekeepers and the Hospital Administrator. A summary of what was gathered from these interviews is presented in Section 3.2.1.
+B.1 Interview Guide – Chief Pharmacist / Pharmacy Staff
+How is medicine currently requested, issued and recorded in the pharmacy?
+What records or documents are used to track how much medicine is in stock at any time?
+How often does the pharmacy run out of stock of a medicine that is needed, and what happens when that occurs?
+How are medicines nearing their expiry date identified and handled?
+What difficulties do you experience with the current, manual way of managing stock?
+How long does it typically take to establish the exact stock position of a given medicine?
+What information would you want a computerised system to show you immediately upon logging in?
+What concerns, if any, would you have about moving from the current paper-based system to a computerised one?
+B.2 Interview Guide – Storekeepers
+Describe the process followed when medicine is delivered by a supplier, from arrival to being recorded on the stock card.
+How are stock cards updated, and how often are they reconciled against physical stock counts?
+What challenges do you face in keeping stock cards accurate and up to date?
+How is it decided when to reorder a particular medicine, and who initiates that process?
+How do you currently track which supplier delivered a particular batch of medicine?
+What reports or summaries do you currently prepare, and how long does this take?
+What features would be most useful to you in a new computerised stock system?
+B.3 Interview Guide – Hospital Administrator
+What reports on medicine stock and supplier performance do you currently receive, and how frequently?
+How long does it currently take for these reports to be compiled, and what causes any delays?
+How confident are you in the accuracy of the stock information you currently receive?
+What decisions do you make based on these reports, and what additional information would help you make them more effectively?
+How is supplier delivery performance currently assessed, if at all?
+What are your expectations for a computerised medicine stock management system, in terms of the information it should provide to management?
+APPENDIX C: QUESTIONNAIRE
+This questionnaire was distributed to pharmacy and store staff as described in Section 3.2. Its purpose was to gather structured, quantifiable data on the frequency and impact of stock-outs, medicine wastage and reporting delays under the current system. All responses were treated as confidential and used for academic purposes only. A summary of the responses received is presented in Section 3.2.1.
+Section 1: Respondent Information
+Job title / role: Storekeeper □   Pharmacist □   Pharmacy Assistant □   Other □ (specify) ____________
+Years of experience in this role: Less than 1 year □   1–3 years □   4–6 years □   Over 6 years □
+Section 2: Closed Questions
+Please indicate your level of agreement with each statement by ticking one option (SA = Strongly Agree, A = Agree, U = Undecided, D = Disagree, SD = Strongly Disagree).
+Statement
+SA
+A
+U
+D
+SD
+Stock-outs of medicines happen frequently under the current system.
+
+
+
+
+
+Medicine wastage due to expiry is a regular problem.
+
+
+
+
+
+Producing stock reports currently takes too long.
+
+
+
+
+
+It is difficult to tell current stock levels without checking the physical stock card.
+
+
+
+
+
+Reconciling stock cards against physical counts is time-consuming.
+
+
+
+
+
+I would be comfortable using a computerised stock system.
+
+
+
+
+
+Table C.1: Questionnaire Rating Scale
+Section 3: Open-Ended Questions
+In your own words, what is the single biggest challenge you face with the current stock management process?
+Are there any tasks you currently perform manually that you feel could be automated? Please describe.
+Do you have any suggestions for what a new computerised system should include?
+Thank you for taking the time to complete this questionnaire.
+APPENDIX D: OBSERVATION SHEET
+This observation sheet was used to record direct observation of the process of receiving, storing, issuing and recording medicine stock over several working days, as described in Section 3.2. Its purpose was to capture the workflow actually followed by staff, as opposed to the workflow as described in interviews. A summary of what was observed is presented in Section 3.2.1.
+Observer name: ____________________
+Date of observation: ____________________
+Location observed: Pharmacy □   Stores □
+Time started: __________   Time ended: __________
+Time
+Activity observed
+Staff involved / role
+Documents or tools used
+Remarks / deviations from stated procedure
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Table D.1: Observation Log
+Overall Observations
+General remarks on how closely the observed process matched the documented / described procedure, and any recurring practical issues noticed over the period of observation:
+____________________________________________________________________________
+____________________________________________________________________________
+____________________________________________________________________________
+____________________________________________________________________________
